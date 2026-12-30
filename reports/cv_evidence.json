@@ -1,0 +1,56 @@
+{
+  "project_id": "02",
+  "project_title": "CreditMorrow — Credit Portfolio Decision Platform",
+  "status": "COMPLETE",
+  "repo_url": "https://github.com/Saketh1966/creditmorrow-portfolio-risk",
+  "visibility": "private",
+  "implementation_commit_hash": "dfadc0cfa34a8c7ea2d1fd6c19a6d27ae0e2aa31",
+  "date": "2026-12-30",
+  "one_line_overview": "End-to-end DuckDB credit data mart, leakage-free PD calibration, validation-frozen approval cutoffs, bootstrap fairness/error auditing, stress scenario simulator, and multi-sheet Excel exporter on 30,000 UCI borrower records.",
+  "candidate_bullets": [
+    "Built CreditMorrow DuckDB risk mart (30K rows, 0 NT$ diff) and calibrated XGBoost achieving 0.551 PR-AUC & 0.010 ECE.",
+    "Enforced 4-way disjoint train/cal/val/test splits with 500x bootstrap CIs, subgroup error audits, and stress shocks.",
+    "Shipped FastAPI scorer, SQLite case queue, Plotly terminal, and Excel pack; 3/3 pytest & Playwright E2E checks pass."
+  ],
+  "dataset": {
+    "name": "UCI Default of Credit Card Clients",
+    "url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+    "doi": "10.24432/C55S3H",
+    "license": "CC BY 4.0",
+    "xls_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+    "rows": 30000,
+    "features": 23,
+    "defaults": 6636,
+    "prevalence": 0.2212,
+    "cross_sectional": true
+  },
+  "splits_and_leakage_controls": {
+    "train": 16500,
+    "calibration": 4500,
+    "validation": 4500,
+    "test": 4500
+  },
+  "observed_test_metrics": {
+    "constant_baseline": {"pr_auc": 0.2213, "roc_auc": 0.5000, "brier": 0.1723, "ece": 0.0001, "sim_net_utility_ntd": 14910115},
+    "logistic": {"pr_auc": 0.4953, "roc_auc": 0.7512, "brier": 0.1430, "ece": 0.0102, "cutoff": 0.325, "sim_net_utility_ntd": 35228223},
+    "random_forest": {"pr_auc": 0.5413, "roc_auc": 0.7739, "brier": 0.1366, "ece": 0.0110, "cutoff": 0.275, "sim_net_utility_ntd": 37301095},
+    "xgboost": {"pr_auc": 0.5514, "roc_auc": 0.7781, "brier": 0.1356, "ece": 0.0100, "cutoff": 0.275, "sim_net_utility_ntd": 37194718}
+  },
+  "stress_scenarios_xgboost_test": {
+    "baseline_el_ntd": 59739139.0,
+    "mild_recession_el_ntd": 87391742.0,
+    "severe_stagflation_el_ntd": 127469724.0,
+    "utilization_squeeze_el_ntd": 111925012.0
+  },
+  "tests": {
+    "ruff": "exit 0",
+    "pytest": "exit 0 (3 passed / 3 total, 6.12s)",
+    "smoke_e2e": "exit 0 (12s, 0 browser console errors)"
+  },
+  "limitations": [
+    "Cross-sectional 2005 Taiwan dataset; no chronological claim.",
+    "EAD, LGD, yield, and expected loss figures are documented analytical proxies only.",
+    "No real underwriting or credit decisions performed."
+  ],
+  "ai_assistance_note": "AI-assisted development via Antigravity under user specification; all pipeline outputs, benchmarks, and tests verified locally."
+}
