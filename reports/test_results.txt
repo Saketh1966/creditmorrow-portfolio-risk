@@ -1,0 +1,33 @@
+CreditMorrow — Verification & Test Execution Log
+Date: 2026-12-30
+Python: 3.12.1 (.venv)
+
+1. Static Lint Check
+Command: .\.venv\Scripts\ruff.exe check source tests scripts
+Exit Code: 0
+Result: All checks passed! (0 errors)
+
+2. Unit, Reconciliation, Split Hygiene, Idempotency & API Integration Suite
+Command: .\.venv\Scripts\pytest.exe -v
+Exit Code: 0
+Timing: 6.12s
+Passed: 3 / 3 (Failed: 0, Skipped: 0)
+Tests:
+- tests/test_creditmorrow.py::test_mart_rejects_missing_columns PASSED
+- tests/test_creditmorrow.py::test_mart_reconciliation_dedup_and_disjoint_splits PASSED
+- tests/test_creditmorrow.py::test_train_only_preprocessing_and_end_to_end_api PASSED
+
+3. Live Server + Playwright UI Smoke Check
+Command: .\.venv\Scripts\python.exe scripts\smoke_e2e.py
+Exit Code: 0
+Timing: 12s
+Result:
+- Headless Chrome UI check: 0 console errors, 0 page errors, bench_rows=4, chart_svgs=9
+- Interactive scorer & stress scenario verified via browser clicks
+- Screenshot saved: reports/ui_dashboard.png
+
+4. Data Mart Ingestion, Calibration & Holdout Benchmark
+Commands:
+- .\.venv\Scripts\python.exe scripts\ingest.py -> Exit Code 0 (30,000 borrowers, 0.0000 NT$ limit/bill reconciliation diff)
+- .\.venv\Scripts\python.exe scripts\train.py -> Exit Code 0 (16,500 train / 4,500 cal / 4,500 val / 4,500 test)
+- .\.venv\Scripts\python.exe scripts\benchmark.py -> Exit Code 0 (XGBoost PR-AUC=0.5514, ROC-AUC=0.7781, Brier=0.1356, ECE=0.0100; Excel pack written)

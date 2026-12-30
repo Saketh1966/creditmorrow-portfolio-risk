@@ -1,0 +1,45 @@
+{
+  "source_file": "default of credit card clients.xls",
+  "source_size_bytes": 5539328,
+  "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "zip_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "ingested_at_utc": "2026-12-30T10:01:44+00:00",
+  "raw_row_count": 30000,
+  "dim_row_count": 30000,
+  "fact_row_count": 30000,
+  "duplicate_ids_removed": 0,
+  "total_null_cells": 0,
+  "undocumented_education_codes": 345,
+  "undocumented_marriage_codes": 54,
+  "negative_bill_sep_count": 590,
+  "raw_limit_sum_ntd": 5024529680.0,
+  "fact_limit_sum_ntd": 5024529680.0,
+  "limit_reconciliation_diff": 0.0,
+  "raw_bill_sep_sum_ntd": 1536699927.0,
+  "fact_bill_sep_sum_ntd": 1536699927.0,
+  "bill_reconciliation_diff": 0.0,
+  "total_defaults": 6636,
+  "overall_default_prevalence": 0.2212,
+  "split_manifest": {
+    "calibration": {
+      "n": 4500,
+      "positives": 995,
+      "prevalence": 0.221111
+    },
+    "test": {
+      "n": 4500,
+      "positives": 996,
+      "prevalence": 0.221333
+    },
+    "train": {
+      "n": 16500,
+      "positives": 3650,
+      "prevalence": 0.221212
+    },
+    "validation": {
+      "n": 4500,
+      "positives": 995,
+      "prevalence": 0.221111
+    }
+  }
+}

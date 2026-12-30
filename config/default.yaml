@@ -1,0 +1,49 @@
+seed: 42
+
+dataset:
+  name: "UCI Default of Credit Card Clients"
+  url: "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients"
+  download_url: "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip"
+  doi: "10.24432/C55S3H"
+  license: "CC BY 4.0"
+  currency: "NT$"
+
+splits:
+  # Cross-sectional stratified disjoint splits (no chronological ordering in source data)
+  train_frac: 0.55
+  calibration_frac: 0.15
+  validation_frac: 0.15
+  test_frac: 0.15
+
+proxies:
+  # Documented proxy definitions (not actual contractual bank loan terms)
+  lgd_base: 0.65
+  ccf_undrawn: 0.50
+  net_yield_on_performing_limit: 0.12
+  review_pd_threshold_default: 0.30
+
+stress_scenarios:
+  - scenario_id: "baseline"
+    label: "Baseline Proxy"
+    pd_odds_multiplier: 1.00
+    lgd: 0.65
+    ead_utilization_shock: 0.00
+  - scenario_id: "mild_recession"
+    label: "Mild Recession (+35% PD Odds)"
+    pd_odds_multiplier: 1.35
+    lgd: 0.72
+    ead_utilization_shock: 0.10
+  - scenario_id: "severe_stagflation"
+    label: "Severe Stagflation (+85% PD Odds)"
+    pd_odds_multiplier: 1.85
+    lgd: 0.80
+    ead_utilization_shock: 0.20
+  - scenario_id: "utilization_squeeze"
+    label: "Liquidity Squeeze (+55% PD Odds, +25% Undrawn Draw)"
+    pd_odds_multiplier: 1.55
+    lgd: 0.75
+    ead_utilization_shock: 0.25
+
+bootstrap:
+  n_resamples: 500
+  confidence_level: 0.95

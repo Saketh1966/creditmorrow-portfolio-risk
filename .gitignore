@@ -1,0 +1,33 @@
+# Python & virtualenvs
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Raw & processed datasets, local DBs, exports & checkpoints
+data/raw/
+data/mart/
+data/*.duckdb*
+data/*.sqlite*
+data/*.db*
+*.csv
+*.parquet
+*.xls
+*.xlsx
+*.zip
+*.pkl
+*.joblib
+artifacts/
+logs/
+
+# Keep checked-in evidence reports, benchmark outputs, and screenshots
+!reports/
+!reports/**
+
+# Secrets & environment
+.env
+.env.local
+*.key
+*.pem

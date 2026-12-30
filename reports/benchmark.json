@@ -1,0 +1,2029 @@
+{
+  "project": "CreditMorrow",
+  "dataset": "UCI Default of Credit Card Clients",
+  "cross_sectional_note": "Disjoint stratified cross-sectional splits; no chronological claim.",
+  "proxy_disclaimer": "All EAD, LGD, net yield, and expected loss numbers are simulated proxy calculations, not actual loan losses or underwriting savings.",
+  "training_metadata": {
+    "seed": 42,
+    "split_sizes": {
+      "train": 16500,
+      "calibration": 4500,
+      "validation": 4500,
+      "test": 4500
+    },
+    "train_timings_sec": {
+      "constant_baseline": 0.065,
+      "logistic": 0.128,
+      "random_forest": 1.072,
+      "xgboost": 1.343
+    },
+    "frozen_thresholds": {
+      "constant_baseline": 0.225,
+      "logistic": 0.325,
+      "random_forest": 0.275,
+      "xgboost": 0.275
+    },
+    "calibration_method": "FrozenEstimator + Sigmoid (Platt) on disjoint calibration split",
+    "feature_count": 30
+  },
+  "models": {
+    "constant_baseline": {
+      "model_name": "constant_baseline",
+      "frozen_threshold": 0.225,
+      "validation": {
+        "n": 4500,
+        "prevalence": 0.2211,
+        "pr_auc": 0.2211,
+        "roc_auc": 0.5,
+        "brier": 0.1722
+      },
+      "test": {
+        "n": 4500,
+        "positives": 996,
+        "prevalence": 0.2213,
+        "pr_auc": 0.2213,
+        "roc_auc": 0.5,
+        "brier": 0.1723,
+        "ece_10_bins": 0.00012,
+        "pr_auc_ci95": [
+          0.2087,
+          0.2332
+        ],
+        "roc_auc_ci95": [
+          0.5,
+          0.5
+        ],
+        "brier_ci95": [
+          0.1653,
+          0.179
+        ]
+      },
+      "reliability_curve": [
+        {
+          "bin": "0.2-0.3",
+          "count": 4500,
+          "mean_pred_pd": 0.2212,
+          "observed_default_rate": 0.2213
+        }
+      ],
+      "test_utility_at_frozen_threshold": {
+        "threshold": 0.225,
+        "approval_rate": 1.0,
+        "approved_count": 4500,
+        "approved_default_rate": 0.2213,
+        "gross_yield_proxy_ntd": 73717920.0,
+        "simulated_loss_proxy_ntd": 58807804.9,
+        "net_utility_proxy_ntd": 14910115.1
+      },
+      "test_utility_at_0_50": {
+        "threshold": 0.5,
+        "approval_rate": 1.0,
+        "approved_count": 4500,
+        "approved_default_rate": 0.2213,
+        "gross_yield_proxy_ntd": 73717920.0,
+        "simulated_loss_proxy_ntd": 58807804.9,
+        "net_utility_proxy_ntd": 14910115.1
+      },
+      "validation_tradeoff_curve": [
+        {
+          "threshold": 0.1,
+          "approval_rate": 0.0,
+          "approved_count": 0,
+          "approved_default_rate": 0.0,
+          "gross_yield_proxy_ntd": 0.0,
+          "simulated_loss_proxy_ntd": 0.0,
+          "net_utility_proxy_ntd": 0.0
+        },
+        {
+          "threshold": 0.125,
+          "approval_rate": 0.0,
+          "approved_count": 0,
+          "approved_default_rate": 0.0,
+          "gross_yield_proxy_ntd": 0.0,
+          "simulated_loss_proxy_ntd": 0.0,
+          "net_utility_proxy_ntd": 0.0
+        },
+        {
+          "threshold": 0.15,
+          "approval_rate": 0.0,
+          "approved_count": 0,
+          "approved_default_rate": 0.0,
+          "gross_yield_proxy_ntd": 0.0,
+          "simulated_loss_proxy_ntd": 0.0,
+          "net_utility_proxy_ntd": 0.0
+        },
+        {
+          "threshold": 0.175,
+          "approval_rate": 0.0,
+          "approved_count": 0,
+          "approved_default_rate": 0.0,
+          "gross_yield_proxy_ntd": 0.0,
+          "simulated_loss_proxy_ntd": 0.0,
+          "net_utility_proxy_ntd": 0.0
+        },
+        {
+          "threshold": 0.2,
+          "approval_rate": 0.0,
+          "approved_count": 0,
+          "approved_default_rate": 0.0,
+          "gross_yield_proxy_ntd": 0.0,
+          "simulated_loss_proxy_ntd": 0.0,
+          "net_utility_proxy_ntd": 0.0
+        },
+        {
+          "threshold": 0.225,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.25,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.275,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.3,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.325,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.35,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.375,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.4,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.425,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.45,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.475,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.5,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.525,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.55,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.575,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.6,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.625,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.65,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.675,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        },
+        {
+          "threshold": 0.7,
+          "approval_rate": 1.0,
+          "approved_count": 4500,
+          "approved_default_rate": 0.2211,
+          "gross_yield_proxy_ntd": 74278800.0,
+          "simulated_loss_proxy_ntd": 59017984.03,
+          "net_utility_proxy_ntd": 15260815.97
+        }
+      ],
+      "subgroups": {
+        "sex_label": [
+          {
+            "group": "Female",
+            "n": 2760,
+            "positives": 572,
+            "prevalence": 0.2072,
+            "pr_auc": 0.2072,
+            "roc_auc": 0.5,
+            "brier": 0.1645,
+            "fpr": 0.0,
+            "fnr": 1.0
+          },
+          {
+            "group": "Male",
+            "n": 1740,
+            "positives": 424,
+            "prevalence": 0.2437,
+            "pr_auc": 0.2437,
+            "roc_auc": 0.5,
+            "brier": 0.1848,
+            "fpr": 0.0,
+            "fnr": 1.0
+          }
+        ],
+        "age_band": [
+          {
+            "group": "30-39",
+            "n": 1633,
+            "positives": 303,
+            "prevalence": 0.1855,
+            "pr_auc": 0.1855,
+            "roc_auc": 0.5,
+            "brier": 0.1524,
+            "fpr": 0.0,
+            "fnr": 1.0
+          },
+          {
+            "group": "40-49",
+            "n": 962,
+            "positives": 246,
+            "prevalence": 0.2557,
+            "pr_auc": 0.2557,
+            "roc_auc": 0.5,
+            "brier": 0.1915,
+            "fpr": 0.0,
+            "fnr": 1.0
+          },
+          {
+            "group": "50+",
+            "n": 423,
+            "positives": 102,
+            "prevalence": 0.2411,
+            "pr_auc": 0.2411,
+            "roc_auc": 0.5,
+            "brier": 0.1834,
+            "fpr": 0.0,
+            "fnr": 1.0
+          },
+          {
+            "group": "<30",
+            "n": 1482,
+            "positives": 345,
+            "prevalence": 0.2328,
+            "pr_auc": 0.2328,
+            "roc_auc": 0.5,
+            "brier": 0.1787,
+            "fpr": 0.0,
+            "fnr": 1.0
+          }
+        ],
+        "education_label": [
+          {
+            "group": "Graduate School",
+            "n": 1585,
+            "positives": 307,
+            "prevalence": 0.1937,
+            "pr_auc": 0.1937,
+            "roc_auc": 0.5,
+            "brier": 0.1569,
+            "fpr": 0.0,
+            "fnr": 1.0
+          },
+          {
+            "group": "High School",
+            "n": 754,
+            "positives": 189,
+            "prevalence": 0.2507,
+            "pr_auc": 0.2507,
+            "roc_auc": 0.5,
+            "brier": 0.1887,
+            "fpr": 0.0,
+            "fnr": 1.0
+          },
+          {
+            "group": "Others",
+            "n": 78,
+            "positives": 6,
+            "prevalence": 0.0769,
+            "pr_auc": 0.0769,
+            "roc_auc": 0.5,
+            "brier": 0.0918,
+            "fpr": 0.0,
+            "fnr": 1.0
+          },
+          {
+            "group": "University",
+            "n": 2083,
+            "positives": 494,
+            "prevalence": 0.2372,
+            "pr_auc": 0.2372,
+            "roc_auc": 0.5,
+            "brier": 0.1812,
+            "fpr": 0.0,
+            "fnr": 1.0
+          }
+        ],
+        "limit_tier": [
+          {
+            "group": "150k-300k",
+            "n": 1359,
+            "positives": 228,
+            "prevalence": 0.1678,
+            "pr_auc": 0.1678,
+            "roc_auc": 0.5,
+            "brier": 0.1425,
+            "fpr": 0.0,
+            "fnr": 1.0
+          },
+          {
+            "group": "50k-150k",
+            "n": 1298,
+            "positives": 304,
+            "prevalence": 0.2342,
+            "pr_auc": 0.2342,
+            "roc_auc": 0.5,
+            "brier": 0.1795,
+            "fpr": 0.0,
+            "fnr": 1.0
+          },
+          {
+            "group": "<=50k",
+            "n": 1174,
+            "positives": 365,
+            "prevalence": 0.3109,
+            "pr_auc": 0.3109,
+            "roc_auc": 0.5,
+            "brier": 0.2223,
+            "fpr": 0.0,
+            "fnr": 1.0
+          },
+          {
+            "group": ">300k",
+            "n": 669,
+            "positives": 99,
+            "prevalence": 0.148,
+            "pr_auc": 0.148,
+            "roc_auc": 0.5,
+            "brier": 0.1314,
+            "fpr": 0.0,
+            "fnr": 1.0
+          }
+        ]
+      }
+    },
+    "logistic": {
+      "model_name": "logistic",
+      "frozen_threshold": 0.325,
+      "validation": {
+        "n": 4500,
+        "prevalence": 0.2211,
+        "pr_auc": 0.5132,
+        "roc_auc": 0.7565,
+        "brier": 0.1391
+      },
+      "test": {
+        "n": 4500,
+        "positives": 996,
+        "prevalence": 0.2213,
+        "pr_auc": 0.4953,
+        "roc_auc": 0.7512,
+        "brier": 0.143,
+        "ece_10_bins": 0.01024,
+        "pr_auc_ci95": [
+          0.4627,
+          0.5298
+        ],
+        "roc_auc_ci95": [
+          0.7341,
+          0.7693
+        ],
+        "brier_ci95": [
+          0.1359,
+          0.1501
+        ]
+      },
+      "reliability_curve": [
+        {
+          "bin": "0.0-0.1",
+          "count": 725,
+          "mean_pred_pd": 0.0772,
+          "observed_default_rate": 0.0745
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 2232,
+          "mean_pred_pd": 0.1352,
+          "observed_default_rate": 0.1344
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 386,
+          "mean_pred_pd": 0.253,
+          "observed_default_rate": 0.2176
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 334,
+          "mean_pred_pd": 0.3467,
+          "observed_default_rate": 0.3144
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 352,
+          "mean_pred_pd": 0.4444,
+          "observed_default_rate": 0.4659
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 196,
+          "mean_pred_pd": 0.5431,
+          "observed_default_rate": 0.5408
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 159,
+          "mean_pred_pd": 0.6525,
+          "observed_default_rate": 0.6415
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 88,
+          "mean_pred_pd": 0.7379,
+          "observed_default_rate": 0.7045
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 22,
+          "mean_pred_pd": 0.8435,
+          "observed_default_rate": 0.6818
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 6,
+          "mean_pred_pd": 0.934,
+          "observed_default_rate": 0.6667
+        }
+      ],
+      "test_utility_at_frozen_threshold": {
+        "threshold": 0.325,
+        "approval_rate": 0.7649,
+        "approved_count": 3442,
+        "approved_default_rate": 0.1351,
+        "gross_yield_proxy_ntd": 66456000.0,
+        "simulated_loss_proxy_ntd": 31227777.1,
+        "net_utility_proxy_ntd": 35228222.9
+      },
+      "test_utility_at_0_50": {
+        "threshold": 0.5,
+        "approval_rate": 0.8953,
+        "approved_count": 4029,
+        "approved_default_rate": 0.1755,
+        "gross_yield_proxy_ntd": 71836320.0,
+        "simulated_loss_proxy_ntd": 45091455.5,
+        "net_utility_proxy_ntd": 26744864.5
+      },
+      "validation_tradeoff_curve": [
+        {
+          "threshold": 0.1,
+          "approval_rate": 0.1671,
+          "approved_count": 752,
+          "approved_default_rate": 0.0678,
+          "gross_yield_proxy_ntd": 26733600.0,
+          "simulated_loss_proxy_ntd": 6032764.73,
+          "net_utility_proxy_ntd": 20700835.27
+        },
+        {
+          "threshold": 0.125,
+          "approval_rate": 0.3527,
+          "approved_count": 1587,
+          "approved_default_rate": 0.0939,
+          "gross_yield_proxy_ntd": 44762400.0,
+          "simulated_loss_proxy_ntd": 14148235.73,
+          "net_utility_proxy_ntd": 30614164.27
+        },
+        {
+          "threshold": 0.15,
+          "approval_rate": 0.5482,
+          "approved_count": 2467,
+          "approved_default_rate": 0.1119,
+          "gross_yield_proxy_ntd": 56118000.0,
+          "simulated_loss_proxy_ntd": 22510006.35,
+          "net_utility_proxy_ntd": 33607993.65
+        },
+        {
+          "threshold": 0.175,
+          "approval_rate": 0.6518,
+          "approved_count": 2933,
+          "approved_default_rate": 0.1156,
+          "gross_yield_proxy_ntd": 60862800.0,
+          "simulated_loss_proxy_ntd": 24999328.25,
+          "net_utility_proxy_ntd": 35863471.75
+        },
+        {
+          "threshold": 0.2,
+          "approval_rate": 0.6831,
+          "approved_count": 3074,
+          "approved_default_rate": 0.1187,
+          "gross_yield_proxy_ntd": 62571600.0,
+          "simulated_loss_proxy_ntd": 26028938.33,
+          "net_utility_proxy_ntd": 36542661.67
+        },
+        {
+          "threshold": 0.225,
+          "approval_rate": 0.6969,
+          "approved_count": 3136,
+          "approved_default_rate": 0.1202,
+          "gross_yield_proxy_ntd": 63528000.0,
+          "simulated_loss_proxy_ntd": 26854541.35,
+          "net_utility_proxy_ntd": 36673458.65
+        },
+        {
+          "threshold": 0.25,
+          "approval_rate": 0.7169,
+          "approved_count": 3226,
+          "approved_default_rate": 0.1224,
+          "gross_yield_proxy_ntd": 65073600.0,
+          "simulated_loss_proxy_ntd": 27517444.18,
+          "net_utility_proxy_ntd": 37556155.83
+        },
+        {
+          "threshold": 0.275,
+          "approval_rate": 0.7402,
+          "approved_count": 3331,
+          "approved_default_rate": 0.1258,
+          "gross_yield_proxy_ntd": 66626400.0,
+          "simulated_loss_proxy_ntd": 28909175.75,
+          "net_utility_proxy_ntd": 37717224.25
+        },
+        {
+          "threshold": 0.3,
+          "approval_rate": 0.762,
+          "approved_count": 3429,
+          "approved_default_rate": 0.1286,
+          "gross_yield_proxy_ntd": 67732800.0,
+          "simulated_loss_proxy_ntd": 29868996.62,
+          "net_utility_proxy_ntd": 37863803.38
+        },
+        {
+          "threshold": 0.325,
+          "approval_rate": 0.7782,
+          "approved_count": 3502,
+          "approved_default_rate": 0.1305,
+          "gross_yield_proxy_ntd": 68559600.0,
+          "simulated_loss_proxy_ntd": 30509351.6,
+          "net_utility_proxy_ntd": 38050248.4
+        },
+        {
+          "threshold": 0.35,
+          "approval_rate": 0.7973,
+          "approved_count": 3588,
+          "approved_default_rate": 0.1338,
+          "gross_yield_proxy_ntd": 69415200.0,
+          "simulated_loss_proxy_ntd": 32095125.08,
+          "net_utility_proxy_ntd": 37320074.92
+        },
+        {
+          "threshold": 0.375,
+          "approval_rate": 0.8113,
+          "approved_count": 3651,
+          "approved_default_rate": 0.1372,
+          "gross_yield_proxy_ntd": 70258800.0,
+          "simulated_loss_proxy_ntd": 33514624.98,
+          "net_utility_proxy_ntd": 36744175.02
+        },
+        {
+          "threshold": 0.4,
+          "approval_rate": 0.8264,
+          "approved_count": 3719,
+          "approved_default_rate": 0.143,
+          "gross_yield_proxy_ntd": 70858800.0,
+          "simulated_loss_proxy_ntd": 35644352.57,
+          "net_utility_proxy_ntd": 35214447.43
+        },
+        {
+          "threshold": 0.425,
+          "approval_rate": 0.8498,
+          "approved_count": 3824,
+          "approved_default_rate": 0.1514,
+          "gross_yield_proxy_ntd": 71620800.0,
+          "simulated_loss_proxy_ntd": 39540117.5,
+          "net_utility_proxy_ntd": 32080682.5
+        },
+        {
+          "threshold": 0.45,
+          "approval_rate": 0.8684,
+          "approved_count": 3908,
+          "approved_default_rate": 0.1571,
+          "gross_yield_proxy_ntd": 72321600.0,
+          "simulated_loss_proxy_ntd": 41176395.33,
+          "net_utility_proxy_ntd": 31145204.67
+        },
+        {
+          "threshold": 0.475,
+          "approval_rate": 0.884,
+          "approved_count": 3978,
+          "approved_default_rate": 0.1629,
+          "gross_yield_proxy_ntd": 72630000.0,
+          "simulated_loss_proxy_ntd": 42921192.28,
+          "net_utility_proxy_ntd": 29708807.72
+        },
+        {
+          "threshold": 0.5,
+          "approval_rate": 0.8993,
+          "approved_count": 4047,
+          "approved_default_rate": 0.1705,
+          "gross_yield_proxy_ntd": 72880800.0,
+          "simulated_loss_proxy_ntd": 45174283.38,
+          "net_utility_proxy_ntd": 27706516.62
+        },
+        {
+          "threshold": 0.525,
+          "approval_rate": 0.9109,
+          "approved_count": 4099,
+          "approved_default_rate": 0.1764,
+          "gross_yield_proxy_ntd": 73063200.0,
+          "simulated_loss_proxy_ntd": 46417371.33,
+          "net_utility_proxy_ntd": 26645828.67
+        },
+        {
+          "threshold": 0.55,
+          "approval_rate": 0.9196,
+          "approved_count": 4138,
+          "approved_default_rate": 0.1808,
+          "gross_yield_proxy_ntd": 73154400.0,
+          "simulated_loss_proxy_ntd": 47576452.62,
+          "net_utility_proxy_ntd": 25577947.38
+        },
+        {
+          "threshold": 0.575,
+          "approval_rate": 0.9278,
+          "approved_count": 4175,
+          "approved_default_rate": 0.1849,
+          "gross_yield_proxy_ntd": 73252800.0,
+          "simulated_loss_proxy_ntd": 48431408.03,
+          "net_utility_proxy_ntd": 24821391.97
+        },
+        {
+          "threshold": 0.6,
+          "approval_rate": 0.9358,
+          "approved_count": 4211,
+          "approved_default_rate": 0.1902,
+          "gross_yield_proxy_ntd": 73363200.0,
+          "simulated_loss_proxy_ntd": 49720408.4,
+          "net_utility_proxy_ntd": 23642791.6
+        },
+        {
+          "threshold": 0.625,
+          "approval_rate": 0.9449,
+          "approved_count": 4252,
+          "approved_default_rate": 0.1936,
+          "gross_yield_proxy_ntd": 73604400.0,
+          "simulated_loss_proxy_ntd": 50622109.85,
+          "net_utility_proxy_ntd": 22982290.15
+        },
+        {
+          "threshold": 0.65,
+          "approval_rate": 0.9551,
+          "approved_count": 4298,
+          "approved_default_rate": 0.1989,
+          "gross_yield_proxy_ntd": 73778400.0,
+          "simulated_loss_proxy_ntd": 52670019.67,
+          "net_utility_proxy_ntd": 21108380.33
+        },
+        {
+          "threshold": 0.675,
+          "approval_rate": 0.966,
+          "approved_count": 4347,
+          "approved_default_rate": 0.2038,
+          "gross_yield_proxy_ntd": 73971600.0,
+          "simulated_loss_proxy_ntd": 54354502.8,
+          "net_utility_proxy_ntd": 19617097.2
+        },
+        {
+          "threshold": 0.7,
+          "approval_rate": 0.9762,
+          "approved_count": 4393,
+          "approved_default_rate": 0.209,
+          "gross_yield_proxy_ntd": 74074800.0,
+          "simulated_loss_proxy_ntd": 55680768.0,
+          "net_utility_proxy_ntd": 18394032.0
+        }
+      ],
+      "subgroups": {
+        "sex_label": [
+          {
+            "group": "Female",
+            "n": 2760,
+            "positives": 572,
+            "prevalence": 0.2072,
+            "pr_auc": 0.4996,
+            "roc_auc": 0.7578,
+            "brier": 0.1338,
+            "fpr": 0.1403,
+            "fnr": 0.4476
+          },
+          {
+            "group": "Male",
+            "n": 1740,
+            "positives": 424,
+            "prevalence": 0.2437,
+            "pr_auc": 0.4916,
+            "roc_auc": 0.7367,
+            "brier": 0.1575,
+            "fpr": 0.1672,
+            "fnr": 0.4929
+          }
+        ],
+        "age_band": [
+          {
+            "group": "30-39",
+            "n": 1633,
+            "positives": 303,
+            "prevalence": 0.1855,
+            "pr_auc": 0.473,
+            "roc_auc": 0.7529,
+            "brier": 0.1257,
+            "fpr": 0.1308,
+            "fnr": 0.4851
+          },
+          {
+            "group": "40-49",
+            "n": 962,
+            "positives": 246,
+            "prevalence": 0.2557,
+            "pr_auc": 0.5182,
+            "roc_auc": 0.7474,
+            "brier": 0.159,
+            "fpr": 0.1536,
+            "fnr": 0.4715
+          },
+          {
+            "group": "50+",
+            "n": 423,
+            "positives": 102,
+            "prevalence": 0.2411,
+            "pr_auc": 0.482,
+            "roc_auc": 0.7139,
+            "brier": 0.1587,
+            "fpr": 0.1776,
+            "fnr": 0.4804
+          },
+          {
+            "group": "<30",
+            "n": 1482,
+            "positives": 345,
+            "prevalence": 0.2328,
+            "pr_auc": 0.5173,
+            "roc_auc": 0.7587,
+            "brier": 0.1471,
+            "fpr": 0.1636,
+            "fnr": 0.4435
+          }
+        ],
+        "education_label": [
+          {
+            "group": "Graduate School",
+            "n": 1585,
+            "positives": 307,
+            "prevalence": 0.1937,
+            "pr_auc": 0.4706,
+            "roc_auc": 0.7549,
+            "brier": 0.1298,
+            "fpr": 0.1236,
+            "fnr": 0.5049
+          },
+          {
+            "group": "High School",
+            "n": 754,
+            "positives": 189,
+            "prevalence": 0.2507,
+            "pr_auc": 0.4947,
+            "roc_auc": 0.7342,
+            "brier": 0.1612,
+            "fpr": 0.1982,
+            "fnr": 0.4444
+          },
+          {
+            "group": "Others",
+            "n": 78,
+            "positives": 6,
+            "prevalence": 0.0769,
+            "pr_auc": 0.1607,
+            "roc_auc": 0.6273,
+            "brier": 0.0709,
+            "fpr": 0.0139,
+            "fnr": 1.0
+          },
+          {
+            "group": "University",
+            "n": 2083,
+            "positives": 494,
+            "prevalence": 0.2372,
+            "pr_auc": 0.5183,
+            "roc_auc": 0.7472,
+            "brier": 0.1492,
+            "fpr": 0.1611,
+            "fnr": 0.4453
+          }
+        ],
+        "limit_tier": [
+          {
+            "group": "150k-300k",
+            "n": 1359,
+            "positives": 228,
+            "prevalence": 0.1678,
+            "pr_auc": 0.4296,
+            "roc_auc": 0.7106,
+            "brier": 0.1215,
+            "fpr": 0.0981,
+            "fnr": 0.5965
+          },
+          {
+            "group": "50k-150k",
+            "n": 1298,
+            "positives": 304,
+            "prevalence": 0.2342,
+            "pr_auc": 0.5256,
+            "roc_auc": 0.755,
+            "brier": 0.1466,
+            "fpr": 0.166,
+            "fnr": 0.4375
+          },
+          {
+            "group": "<=50k",
+            "n": 1174,
+            "positives": 365,
+            "prevalence": 0.3109,
+            "pr_auc": 0.5436,
+            "roc_auc": 0.7338,
+            "brier": 0.1822,
+            "fpr": 0.2719,
+            "fnr": 0.3534
+          },
+          {
+            "group": ">300k",
+            "n": 669,
+            "positives": 99,
+            "prevalence": 0.148,
+            "pr_auc": 0.3707,
+            "roc_auc": 0.7418,
+            "brier": 0.1108,
+            "fpr": 0.0544,
+            "fnr": 0.6768
+          }
+        ]
+      }
+    },
+    "random_forest": {
+      "model_name": "random_forest",
+      "frozen_threshold": 0.275,
+      "validation": {
+        "n": 4500,
+        "prevalence": 0.2211,
+        "pr_auc": 0.5711,
+        "roc_auc": 0.7893,
+        "brier": 0.132
+      },
+      "test": {
+        "n": 4500,
+        "positives": 996,
+        "prevalence": 0.2213,
+        "pr_auc": 0.5413,
+        "roc_auc": 0.7739,
+        "brier": 0.1366,
+        "ece_10_bins": 0.01098,
+        "pr_auc_ci95": [
+          0.5112,
+          0.5761
+        ],
+        "roc_auc_ci95": [
+          0.7574,
+          0.7905
+        ],
+        "brier_ci95": [
+          0.1299,
+          0.1434
+        ]
+      },
+      "reliability_curve": [
+        {
+          "bin": "0.0-0.1",
+          "count": 1277,
+          "mean_pred_pd": 0.0673,
+          "observed_default_rate": 0.0689
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 1536,
+          "mean_pred_pd": 0.1455,
+          "observed_default_rate": 0.1484
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 616,
+          "mean_pred_pd": 0.2416,
+          "observed_default_rate": 0.1964
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 336,
+          "mean_pred_pd": 0.35,
+          "observed_default_rate": 0.3423
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 200,
+          "mean_pred_pd": 0.4439,
+          "observed_default_rate": 0.47
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 154,
+          "mean_pred_pd": 0.5468,
+          "observed_default_rate": 0.5455
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 200,
+          "mean_pred_pd": 0.6548,
+          "observed_default_rate": 0.66
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 137,
+          "mean_pred_pd": 0.7475,
+          "observed_default_rate": 0.7299
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 33,
+          "mean_pred_pd": 0.8322,
+          "observed_default_rate": 0.7273
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 11,
+          "mean_pred_pd": 0.9143,
+          "observed_default_rate": 0.9091
+        }
+      ],
+      "test_utility_at_frozen_threshold": {
+        "threshold": 0.275,
+        "approval_rate": 0.7404,
+        "approved_count": 3332,
+        "approved_default_rate": 0.1245,
+        "gross_yield_proxy_ntd": 65533200.0,
+        "simulated_loss_proxy_ntd": 28232104.88,
+        "net_utility_proxy_ntd": 37301095.12
+      },
+      "test_utility_at_0_50": {
+        "threshold": 0.5,
+        "approval_rate": 0.8811,
+        "approved_count": 3965,
+        "approved_default_rate": 0.1629,
+        "gross_yield_proxy_ntd": 71438400.0,
+        "simulated_loss_proxy_ntd": 39183036.43,
+        "net_utility_proxy_ntd": 32255363.57
+      },
+      "validation_tradeoff_curve": [
+        {
+          "threshold": 0.1,
+          "approval_rate": 0.2876,
+          "approved_count": 1294,
+          "approved_default_rate": 0.0618,
+          "gross_yield_proxy_ntd": 34802400.0,
+          "simulated_loss_proxy_ntd": 6908992.35,
+          "net_utility_proxy_ntd": 27893407.65
+        },
+        {
+          "threshold": 0.125,
+          "approval_rate": 0.3898,
+          "approved_count": 1754,
+          "approved_default_rate": 0.0758,
+          "gross_yield_proxy_ntd": 43020000.0,
+          "simulated_loss_proxy_ntd": 10839450.05,
+          "net_utility_proxy_ntd": 32180549.95
+        },
+        {
+          "threshold": 0.15,
+          "approval_rate": 0.4907,
+          "approved_count": 2208,
+          "approved_default_rate": 0.0883,
+          "gross_yield_proxy_ntd": 50263200.0,
+          "simulated_loss_proxy_ntd": 15338101.35,
+          "net_utility_proxy_ntd": 34925098.65
+        },
+        {
+          "threshold": 0.175,
+          "approval_rate": 0.5798,
+          "approved_count": 2609,
+          "approved_default_rate": 0.1004,
+          "gross_yield_proxy_ntd": 56283600.0,
+          "simulated_loss_proxy_ntd": 18877877.85,
+          "net_utility_proxy_ntd": 37405722.15
+        },
+        {
+          "threshold": 0.2,
+          "approval_rate": 0.6409,
+          "approved_count": 2884,
+          "approved_default_rate": 0.1054,
+          "gross_yield_proxy_ntd": 60680400.0,
+          "simulated_loss_proxy_ntd": 22217591.5,
+          "net_utility_proxy_ntd": 38462808.5
+        },
+        {
+          "threshold": 0.225,
+          "approval_rate": 0.692,
+          "approved_count": 3114,
+          "approved_default_rate": 0.1143,
+          "gross_yield_proxy_ntd": 63866400.0,
+          "simulated_loss_proxy_ntd": 25487195.5,
+          "net_utility_proxy_ntd": 38379204.5
+        },
+        {
+          "threshold": 0.25,
+          "approval_rate": 0.7278,
+          "approved_count": 3275,
+          "approved_default_rate": 0.1176,
+          "gross_yield_proxy_ntd": 65977200.0,
+          "simulated_loss_proxy_ntd": 27297436.4,
+          "net_utility_proxy_ntd": 38679763.6
+        },
+        {
+          "threshold": 0.275,
+          "approval_rate": 0.7504,
+          "approved_count": 3377,
+          "approved_default_rate": 0.1202,
+          "gross_yield_proxy_ntd": 67266000.0,
+          "simulated_loss_proxy_ntd": 28547241.12,
+          "net_utility_proxy_ntd": 38718758.88
+        },
+        {
+          "threshold": 0.3,
+          "approval_rate": 0.772,
+          "approved_count": 3474,
+          "approved_default_rate": 0.1269,
+          "gross_yield_proxy_ntd": 68232000.0,
+          "simulated_loss_proxy_ntd": 29629572.05,
+          "net_utility_proxy_ntd": 38602427.95
+        },
+        {
+          "threshold": 0.325,
+          "approval_rate": 0.7933,
+          "approved_count": 3570,
+          "approved_default_rate": 0.13,
+          "gross_yield_proxy_ntd": 69396000.0,
+          "simulated_loss_proxy_ntd": 30893439.2,
+          "net_utility_proxy_ntd": 38502560.8
+        },
+        {
+          "threshold": 0.35,
+          "approval_rate": 0.8113,
+          "approved_count": 3651,
+          "approved_default_rate": 0.1345,
+          "gross_yield_proxy_ntd": 70149600.0,
+          "simulated_loss_proxy_ntd": 32321519.1,
+          "net_utility_proxy_ntd": 37828080.9
+        },
+        {
+          "threshold": 0.375,
+          "approval_rate": 0.83,
+          "approved_count": 3735,
+          "approved_default_rate": 0.139,
+          "gross_yield_proxy_ntd": 70953600.0,
+          "simulated_loss_proxy_ntd": 33662697.58,
+          "net_utility_proxy_ntd": 37290902.42
+        },
+        {
+          "threshold": 0.4,
+          "approval_rate": 0.8469,
+          "approved_count": 3811,
+          "approved_default_rate": 0.1448,
+          "gross_yield_proxy_ntd": 71614800.0,
+          "simulated_loss_proxy_ntd": 35532899.02,
+          "net_utility_proxy_ntd": 36081900.98
+        },
+        {
+          "threshold": 0.425,
+          "approval_rate": 0.8584,
+          "approved_count": 3863,
+          "approved_default_rate": 0.1499,
+          "gross_yield_proxy_ntd": 72087600.0,
+          "simulated_loss_proxy_ntd": 37041085.58,
+          "net_utility_proxy_ntd": 35046514.42
+        },
+        {
+          "threshold": 0.45,
+          "approval_rate": 0.8689,
+          "approved_count": 3910,
+          "approved_default_rate": 0.1537,
+          "gross_yield_proxy_ntd": 72325200.0,
+          "simulated_loss_proxy_ntd": 38249186.3,
+          "net_utility_proxy_ntd": 34076013.7
+        },
+        {
+          "threshold": 0.475,
+          "approval_rate": 0.8796,
+          "approved_count": 3958,
+          "approved_default_rate": 0.1577,
+          "gross_yield_proxy_ntd": 72596400.0,
+          "simulated_loss_proxy_ntd": 39171775.83,
+          "net_utility_proxy_ntd": 33424624.17
+        },
+        {
+          "threshold": 0.5,
+          "approval_rate": 0.888,
+          "approved_count": 3996,
+          "approved_default_rate": 0.1614,
+          "gross_yield_proxy_ntd": 72744000.0,
+          "simulated_loss_proxy_ntd": 39774880.93,
+          "net_utility_proxy_ntd": 32969119.07
+        },
+        {
+          "threshold": 0.525,
+          "approval_rate": 0.8951,
+          "approved_count": 4028,
+          "approved_default_rate": 0.1641,
+          "gross_yield_proxy_ntd": 72880800.0,
+          "simulated_loss_proxy_ntd": 40597505.65,
+          "net_utility_proxy_ntd": 32283294.35
+        },
+        {
+          "threshold": 0.55,
+          "approval_rate": 0.9031,
+          "approved_count": 4064,
+          "approved_default_rate": 0.1668,
+          "gross_yield_proxy_ntd": 73020000.0,
+          "simulated_loss_proxy_ntd": 41605862.03,
+          "net_utility_proxy_ntd": 31414137.97
+        },
+        {
+          "threshold": 0.575,
+          "approval_rate": 0.9096,
+          "approved_count": 4093,
+          "approved_default_rate": 0.1705,
+          "gross_yield_proxy_ntd": 73154400.0,
+          "simulated_loss_proxy_ntd": 42816010.9,
+          "net_utility_proxy_ntd": 30338389.1
+        },
+        {
+          "threshold": 0.6,
+          "approval_rate": 0.918,
+          "approved_count": 4131,
+          "approved_default_rate": 0.1753,
+          "gross_yield_proxy_ntd": 73242000.0,
+          "simulated_loss_proxy_ntd": 44588434.8,
+          "net_utility_proxy_ntd": 28653565.2
+        },
+        {
+          "threshold": 0.625,
+          "approval_rate": 0.9244,
+          "approved_count": 4160,
+          "approved_default_rate": 0.1781,
+          "gross_yield_proxy_ntd": 73368000.0,
+          "simulated_loss_proxy_ntd": 45249904.05,
+          "net_utility_proxy_ntd": 28118095.95
+        },
+        {
+          "threshold": 0.65,
+          "approval_rate": 0.9362,
+          "approved_count": 4213,
+          "approved_default_rate": 0.1835,
+          "gross_yield_proxy_ntd": 73647600.0,
+          "simulated_loss_proxy_ntd": 47216276.9,
+          "net_utility_proxy_ntd": 26431323.1
+        },
+        {
+          "threshold": 0.675,
+          "approval_rate": 0.9473,
+          "approved_count": 4263,
+          "approved_default_rate": 0.1902,
+          "gross_yield_proxy_ntd": 73752000.0,
+          "simulated_loss_proxy_ntd": 49597229.83,
+          "net_utility_proxy_ntd": 24154770.17
+        },
+        {
+          "threshold": 0.7,
+          "approval_rate": 0.9558,
+          "approved_count": 4301,
+          "approved_default_rate": 0.1951,
+          "gross_yield_proxy_ntd": 73880400.0,
+          "simulated_loss_proxy_ntd": 51062898.58,
+          "net_utility_proxy_ntd": 22817501.42
+        }
+      ],
+      "subgroups": {
+        "sex_label": [
+          {
+            "group": "Female",
+            "n": 2760,
+            "positives": 572,
+            "prevalence": 0.2072,
+            "pr_auc": 0.549,
+            "roc_auc": 0.7852,
+            "brier": 0.1279,
+            "fpr": 0.1586,
+            "fnr": 0.3951
+          },
+          {
+            "group": "Male",
+            "n": 1740,
+            "positives": 424,
+            "prevalence": 0.2437,
+            "pr_auc": 0.5355,
+            "roc_auc": 0.7562,
+            "brier": 0.1505,
+            "fpr": 0.1824,
+            "fnr": 0.4458
+          }
+        ],
+        "age_band": [
+          {
+            "group": "30-39",
+            "n": 1633,
+            "positives": 303,
+            "prevalence": 0.1855,
+            "pr_auc": 0.5292,
+            "roc_auc": 0.7855,
+            "brier": 0.1192,
+            "fpr": 0.1406,
+            "fnr": 0.429
+          },
+          {
+            "group": "40-49",
+            "n": 962,
+            "positives": 246,
+            "prevalence": 0.2557,
+            "pr_auc": 0.552,
+            "roc_auc": 0.7639,
+            "brier": 0.1534,
+            "fpr": 0.1718,
+            "fnr": 0.4146
+          },
+          {
+            "group": "50+",
+            "n": 423,
+            "positives": 102,
+            "prevalence": 0.2411,
+            "pr_auc": 0.5522,
+            "roc_auc": 0.7092,
+            "brier": 0.1517,
+            "fpr": 0.2305,
+            "fnr": 0.4216
+          },
+          {
+            "group": "<30",
+            "n": 1482,
+            "positives": 345,
+            "prevalence": 0.2328,
+            "pr_auc": 0.5492,
+            "roc_auc": 0.7821,
+            "brier": 0.1407,
+            "fpr": 0.1785,
+            "fnr": 0.4058
+          }
+        ],
+        "education_label": [
+          {
+            "group": "Graduate School",
+            "n": 1585,
+            "positives": 307,
+            "prevalence": 0.1937,
+            "pr_auc": 0.5348,
+            "roc_auc": 0.7854,
+            "brier": 0.1222,
+            "fpr": 0.1291,
+            "fnr": 0.4625
+          },
+          {
+            "group": "High School",
+            "n": 754,
+            "positives": 189,
+            "prevalence": 0.2507,
+            "pr_auc": 0.52,
+            "roc_auc": 0.7486,
+            "brier": 0.1564,
+            "fpr": 0.2389,
+            "fnr": 0.3598
+          },
+          {
+            "group": "Others",
+            "n": 78,
+            "positives": 6,
+            "prevalence": 0.0769,
+            "pr_auc": 0.1957,
+            "roc_auc": 0.6343,
+            "brier": 0.089,
+            "fpr": 0.125,
+            "fnr": 0.6667
+          },
+          {
+            "group": "University",
+            "n": 2083,
+            "positives": 494,
+            "prevalence": 0.2372,
+            "pr_auc": 0.5678,
+            "roc_auc": 0.7728,
+            "brier": 0.1422,
+            "fpr": 0.175,
+            "fnr": 0.4069
+          }
+        ],
+        "limit_tier": [
+          {
+            "group": "150k-300k",
+            "n": 1359,
+            "positives": 228,
+            "prevalence": 0.1678,
+            "pr_auc": 0.4611,
+            "roc_auc": 0.7521,
+            "brier": 0.1165,
+            "fpr": 0.1096,
+            "fnr": 0.5746
+          },
+          {
+            "group": "50k-150k",
+            "n": 1298,
+            "positives": 304,
+            "prevalence": 0.2342,
+            "pr_auc": 0.5508,
+            "roc_auc": 0.7699,
+            "brier": 0.1412,
+            "fpr": 0.1831,
+            "fnr": 0.3947
+          },
+          {
+            "group": "<=50k",
+            "n": 1174,
+            "positives": 365,
+            "prevalence": 0.3109,
+            "pr_auc": 0.5938,
+            "roc_auc": 0.7482,
+            "brier": 0.1744,
+            "fpr": 0.2991,
+            "fnr": 0.2959
+          },
+          {
+            "group": ">300k",
+            "n": 669,
+            "positives": 99,
+            "prevalence": 0.148,
+            "pr_auc": 0.4521,
+            "roc_auc": 0.7677,
+            "brier": 0.1025,
+            "fpr": 0.0684,
+            "fnr": 0.5657
+          }
+        ]
+      }
+    },
+    "xgboost": {
+      "model_name": "xgboost",
+      "frozen_threshold": 0.275,
+      "validation": {
+        "n": 4500,
+        "prevalence": 0.2211,
+        "pr_auc": 0.5807,
+        "roc_auc": 0.7891,
+        "brier": 0.1314
+      },
+      "test": {
+        "n": 4500,
+        "positives": 996,
+        "prevalence": 0.2213,
+        "pr_auc": 0.5514,
+        "roc_auc": 0.7781,
+        "brier": 0.1356,
+        "ece_10_bins": 0.01005,
+        "pr_auc_ci95": [
+          0.5181,
+          0.5867
+        ],
+        "roc_auc_ci95": [
+          0.7622,
+          0.7952
+        ],
+        "brier_ci95": [
+          0.1287,
+          0.1425
+        ]
+      },
+      "reliability_curve": [
+        {
+          "bin": "0.0-0.1",
+          "count": 1259,
+          "mean_pred_pd": 0.0675,
+          "observed_default_rate": 0.0667
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 1520,
+          "mean_pred_pd": 0.146,
+          "observed_default_rate": 0.1441
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 689,
+          "mean_pred_pd": 0.2408,
+          "observed_default_rate": 0.2119
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 336,
+          "mean_pred_pd": 0.3444,
+          "observed_default_rate": 0.3542
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 171,
+          "mean_pred_pd": 0.4403,
+          "observed_default_rate": 0.4386
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 132,
+          "mean_pred_pd": 0.5508,
+          "observed_default_rate": 0.5985
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 170,
+          "mean_pred_pd": 0.6496,
+          "observed_default_rate": 0.6529
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 182,
+          "mean_pred_pd": 0.7474,
+          "observed_default_rate": 0.6978
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 41,
+          "mean_pred_pd": 0.8308,
+          "observed_default_rate": 0.878
+        }
+      ],
+      "test_utility_at_frozen_threshold": {
+        "threshold": 0.275,
+        "approval_rate": 0.7476,
+        "approved_count": 3364,
+        "approved_default_rate": 0.1249,
+        "gross_yield_proxy_ntd": 66176400.0,
+        "simulated_loss_proxy_ntd": 28981681.62,
+        "net_utility_proxy_ntd": 37194718.38
+      },
+      "test_utility_at_0_50": {
+        "threshold": 0.5,
+        "approval_rate": 0.8833,
+        "approved_count": 3975,
+        "approved_default_rate": 0.1618,
+        "gross_yield_proxy_ntd": 71652000.0,
+        "simulated_loss_proxy_ntd": 39337086.42,
+        "net_utility_proxy_ntd": 32314913.58
+      },
+      "validation_tradeoff_curve": [
+        {
+          "threshold": 0.1,
+          "approval_rate": 0.2791,
+          "approved_count": 1256,
+          "approved_default_rate": 0.0629,
+          "gross_yield_proxy_ntd": 35022000.0,
+          "simulated_loss_proxy_ntd": 7543973.77,
+          "net_utility_proxy_ntd": 27478026.23
+        },
+        {
+          "threshold": 0.125,
+          "approval_rate": 0.3849,
+          "approved_count": 1732,
+          "approved_default_rate": 0.0733,
+          "gross_yield_proxy_ntd": 43801200.0,
+          "simulated_loss_proxy_ntd": 11423020.7,
+          "net_utility_proxy_ntd": 32378179.3
+        },
+        {
+          "threshold": 0.15,
+          "approval_rate": 0.4784,
+          "approved_count": 2153,
+          "approved_default_rate": 0.0869,
+          "gross_yield_proxy_ntd": 50762400.0,
+          "simulated_loss_proxy_ntd": 15732389.73,
+          "net_utility_proxy_ntd": 35030010.27
+        },
+        {
+          "threshold": 0.175,
+          "approval_rate": 0.5629,
+          "approved_count": 2533,
+          "approved_default_rate": 0.1019,
+          "gross_yield_proxy_ntd": 55716000.0,
+          "simulated_loss_proxy_ntd": 19817647.53,
+          "net_utility_proxy_ntd": 35898352.47
+        },
+        {
+          "threshold": 0.2,
+          "approval_rate": 0.6302,
+          "approved_count": 2836,
+          "approved_default_rate": 0.1072,
+          "gross_yield_proxy_ntd": 59878800.0,
+          "simulated_loss_proxy_ntd": 22980100.65,
+          "net_utility_proxy_ntd": 36898699.35
+        },
+        {
+          "threshold": 0.225,
+          "approval_rate": 0.6833,
+          "approved_count": 3075,
+          "approved_default_rate": 0.1135,
+          "gross_yield_proxy_ntd": 63357600.0,
+          "simulated_loss_proxy_ntd": 25945986.62,
+          "net_utility_proxy_ntd": 37411613.38
+        },
+        {
+          "threshold": 0.25,
+          "approval_rate": 0.7238,
+          "approved_count": 3257,
+          "approved_default_rate": 0.1161,
+          "gross_yield_proxy_ntd": 65815200.0,
+          "simulated_loss_proxy_ntd": 27502359.3,
+          "net_utility_proxy_ntd": 38312840.7
+        },
+        {
+          "threshold": 0.275,
+          "approval_rate": 0.7567,
+          "approved_count": 3405,
+          "approved_default_rate": 0.1213,
+          "gross_yield_proxy_ntd": 67507200.0,
+          "simulated_loss_proxy_ntd": 28755752.02,
+          "net_utility_proxy_ntd": 38751447.98
+        },
+        {
+          "threshold": 0.3,
+          "approval_rate": 0.7833,
+          "approved_count": 3525,
+          "approved_default_rate": 0.1282,
+          "gross_yield_proxy_ntd": 68724000.0,
+          "simulated_loss_proxy_ntd": 31184900.83,
+          "net_utility_proxy_ntd": 37539099.17
+        },
+        {
+          "threshold": 0.325,
+          "approval_rate": 0.8033,
+          "approved_count": 3615,
+          "approved_default_rate": 0.1317,
+          "gross_yield_proxy_ntd": 69740400.0,
+          "simulated_loss_proxy_ntd": 32080508.52,
+          "net_utility_proxy_ntd": 37659891.48
+        },
+        {
+          "threshold": 0.35,
+          "approval_rate": 0.824,
+          "approved_count": 3708,
+          "approved_default_rate": 0.137,
+          "gross_yield_proxy_ntd": 70704000.0,
+          "simulated_loss_proxy_ntd": 33216425.12,
+          "net_utility_proxy_ntd": 37487574.88
+        },
+        {
+          "threshold": 0.375,
+          "approval_rate": 0.8404,
+          "approved_count": 3782,
+          "approved_default_rate": 0.1428,
+          "gross_yield_proxy_ntd": 71431200.0,
+          "simulated_loss_proxy_ntd": 34813068.55,
+          "net_utility_proxy_ntd": 36618131.45
+        },
+        {
+          "threshold": 0.4,
+          "approval_rate": 0.852,
+          "approved_count": 3834,
+          "approved_default_rate": 0.1458,
+          "gross_yield_proxy_ntd": 71872800.0,
+          "simulated_loss_proxy_ntd": 35633435.5,
+          "net_utility_proxy_ntd": 36239364.5
+        },
+        {
+          "threshold": 0.425,
+          "approval_rate": 0.8631,
+          "approved_count": 3884,
+          "approved_default_rate": 0.1509,
+          "gross_yield_proxy_ntd": 72198000.0,
+          "simulated_loss_proxy_ntd": 36849333.95,
+          "net_utility_proxy_ntd": 35348666.05
+        },
+        {
+          "threshold": 0.45,
+          "approval_rate": 0.8736,
+          "approved_count": 3931,
+          "approved_default_rate": 0.1537,
+          "gross_yield_proxy_ntd": 72566400.0,
+          "simulated_loss_proxy_ntd": 37734367.77,
+          "net_utility_proxy_ntd": 34832032.23
+        },
+        {
+          "threshold": 0.475,
+          "approval_rate": 0.8811,
+          "approved_count": 3965,
+          "approved_default_rate": 0.1571,
+          "gross_yield_proxy_ntd": 72678000.0,
+          "simulated_loss_proxy_ntd": 38709468.53,
+          "net_utility_proxy_ntd": 33968531.47
+        },
+        {
+          "threshold": 0.5,
+          "approval_rate": 0.8891,
+          "approved_count": 4001,
+          "approved_default_rate": 0.1607,
+          "gross_yield_proxy_ntd": 72804000.0,
+          "simulated_loss_proxy_ntd": 39717599.67,
+          "net_utility_proxy_ntd": 33086400.33
+        },
+        {
+          "threshold": 0.525,
+          "approval_rate": 0.8931,
+          "approved_count": 4019,
+          "approved_default_rate": 0.1622,
+          "gross_yield_proxy_ntd": 72880800.0,
+          "simulated_loss_proxy_ntd": 40243569.28,
+          "net_utility_proxy_ntd": 32637230.72
+        },
+        {
+          "threshold": 0.55,
+          "approval_rate": 0.902,
+          "approved_count": 4059,
+          "approved_default_rate": 0.1658,
+          "gross_yield_proxy_ntd": 73048800.0,
+          "simulated_loss_proxy_ntd": 41827726.85,
+          "net_utility_proxy_ntd": 31221073.15
+        },
+        {
+          "threshold": 0.575,
+          "approval_rate": 0.9064,
+          "approved_count": 4079,
+          "approved_default_rate": 0.1677,
+          "gross_yield_proxy_ntd": 73105200.0,
+          "simulated_loss_proxy_ntd": 42395140.78,
+          "net_utility_proxy_ntd": 30710059.22
+        },
+        {
+          "threshold": 0.6,
+          "approval_rate": 0.9129,
+          "approved_count": 4108,
+          "approved_default_rate": 0.1706,
+          "gross_yield_proxy_ntd": 73224000.0,
+          "simulated_loss_proxy_ntd": 43301490.7,
+          "net_utility_proxy_ntd": 29922509.3
+        },
+        {
+          "threshold": 0.625,
+          "approval_rate": 0.9202,
+          "approved_count": 4141,
+          "approved_default_rate": 0.1753,
+          "gross_yield_proxy_ntd": 73270800.0,
+          "simulated_loss_proxy_ntd": 44784218.05,
+          "net_utility_proxy_ntd": 28486581.95
+        },
+        {
+          "threshold": 0.65,
+          "approval_rate": 0.9296,
+          "approved_count": 4183,
+          "approved_default_rate": 0.1805,
+          "gross_yield_proxy_ntd": 73431600.0,
+          "simulated_loss_proxy_ntd": 46184531.58,
+          "net_utility_proxy_ntd": 27247068.42
+        },
+        {
+          "threshold": 0.675,
+          "approval_rate": 0.9396,
+          "approved_count": 4228,
+          "approved_default_rate": 0.1854,
+          "gross_yield_proxy_ntd": 73616400.0,
+          "simulated_loss_proxy_ntd": 47794466.85,
+          "net_utility_proxy_ntd": 25821933.15
+        },
+        {
+          "threshold": 0.7,
+          "approval_rate": 0.9507,
+          "approved_count": 4278,
+          "approved_default_rate": 0.1917,
+          "gross_yield_proxy_ntd": 73788000.0,
+          "simulated_loss_proxy_ntd": 49261758.65,
+          "net_utility_proxy_ntd": 24526241.35
+        }
+      ],
+      "subgroups": {
+        "sex_label": [
+          {
+            "group": "Female",
+            "n": 2760,
+            "positives": 572,
+            "prevalence": 0.2072,
+            "pr_auc": 0.5554,
+            "roc_auc": 0.7882,
+            "brier": 0.1272,
+            "fpr": 0.1527,
+            "fnr": 0.4056
+          },
+          {
+            "group": "Male",
+            "n": 1740,
+            "positives": 424,
+            "prevalence": 0.2437,
+            "pr_auc": 0.5502,
+            "roc_auc": 0.7617,
+            "brier": 0.1488,
+            "fpr": 0.1717,
+            "fnr": 0.4434
+          }
+        ],
+        "age_band": [
+          {
+            "group": "30-39",
+            "n": 1633,
+            "positives": 303,
+            "prevalence": 0.1855,
+            "pr_auc": 0.5359,
+            "roc_auc": 0.7897,
+            "brier": 0.1187,
+            "fpr": 0.1383,
+            "fnr": 0.4389
+          },
+          {
+            "group": "40-49",
+            "n": 962,
+            "positives": 246,
+            "prevalence": 0.2557,
+            "pr_auc": 0.5663,
+            "roc_auc": 0.7735,
+            "brier": 0.1509,
+            "fpr": 0.1648,
+            "fnr": 0.4146
+          },
+          {
+            "group": "50+",
+            "n": 423,
+            "positives": 102,
+            "prevalence": 0.2411,
+            "pr_auc": 0.5592,
+            "roc_auc": 0.7151,
+            "brier": 0.1504,
+            "fpr": 0.1963,
+            "fnr": 0.4314
+          },
+          {
+            "group": "<30",
+            "n": 1482,
+            "positives": 345,
+            "prevalence": 0.2328,
+            "pr_auc": 0.5614,
+            "roc_auc": 0.7829,
+            "brier": 0.14,
+            "fpr": 0.1715,
+            "fnr": 0.4087
+          }
+        ],
+        "education_label": [
+          {
+            "group": "Graduate School",
+            "n": 1585,
+            "positives": 307,
+            "prevalence": 0.1937,
+            "pr_auc": 0.5407,
+            "roc_auc": 0.7826,
+            "brier": 0.1219,
+            "fpr": 0.1252,
+            "fnr": 0.456
+          },
+          {
+            "group": "High School",
+            "n": 754,
+            "positives": 189,
+            "prevalence": 0.2507,
+            "pr_auc": 0.5311,
+            "roc_auc": 0.7553,
+            "brier": 0.154,
+            "fpr": 0.223,
+            "fnr": 0.3651
+          },
+          {
+            "group": "Others",
+            "n": 78,
+            "positives": 6,
+            "prevalence": 0.0769,
+            "pr_auc": 0.1379,
+            "roc_auc": 0.5463,
+            "brier": 0.0784,
+            "fpr": 0.0694,
+            "fnr": 0.8333
+          },
+          {
+            "group": "University",
+            "n": 2083,
+            "positives": 494,
+            "prevalence": 0.2372,
+            "pr_auc": 0.5766,
+            "roc_auc": 0.7803,
+            "brier": 0.1415,
+            "fpr": 0.1693,
+            "fnr": 0.417
+          }
+        ],
+        "limit_tier": [
+          {
+            "group": "150k-300k",
+            "n": 1359,
+            "positives": 228,
+            "prevalence": 0.1678,
+            "pr_auc": 0.4676,
+            "roc_auc": 0.7591,
+            "brier": 0.1154,
+            "fpr": 0.099,
+            "fnr": 0.5746
+          },
+          {
+            "group": "50k-150k",
+            "n": 1298,
+            "positives": 304,
+            "prevalence": 0.2342,
+            "pr_auc": 0.5706,
+            "roc_auc": 0.7723,
+            "brier": 0.14,
+            "fpr": 0.1579,
+            "fnr": 0.4112
+          },
+          {
+            "group": "<=50k",
+            "n": 1174,
+            "positives": 365,
+            "prevalence": 0.3109,
+            "pr_auc": 0.6079,
+            "roc_auc": 0.7551,
+            "brier": 0.1725,
+            "fpr": 0.3127,
+            "fnr": 0.2904
+          },
+          {
+            "group": ">300k",
+            "n": 669,
+            "positives": 99,
+            "prevalence": 0.148,
+            "pr_auc": 0.4464,
+            "roc_auc": 0.7646,
+            "brier": 0.1032,
+            "fpr": 0.0667,
+            "fnr": 0.5859
+          }
+        ]
+      }
+    }
+  },
+  "test_stress_scenarios_xgboost": [
+    {
+      "scenario_id": "baseline",
+      "label": "Baseline Proxy",
+      "pd_odds_multiplier": 1.0,
+      "lgd_proxy": 0.65,
+      "effective_ccf": 0.5,
+      "avg_stressed_pd": 0.226,
+      "total_stressed_ead_ntd": 486794007.0,
+      "simulated_expected_loss_ntd": 59739138.7,
+      "el_rate_of_ead_pct": 12.272
+    },
+    {
+      "scenario_id": "mild_recession",
+      "label": "Mild Recession (+35% PD Odds)",
+      "pd_odds_multiplier": 1.35,
+      "lgd_proxy": 0.72,
+      "effective_ccf": 0.6,
+      "avg_stressed_pd": 0.27,
+      "total_stressed_ead_ntd": 539432395.2,
+      "simulated_expected_loss_ntd": 87391742.34,
+      "el_rate_of_ead_pct": 16.201
+    },
+    {
+      "scenario_id": "severe_stagflation",
+      "label": "Severe Stagflation (+85% PD Odds)",
+      "pd_odds_multiplier": 1.85,
+      "lgd_proxy": 0.8,
+      "effective_ccf": 0.7,
+      "avg_stressed_pd": 0.3215,
+      "total_stressed_ead_ntd": 592070783.4,
+      "simulated_expected_loss_ntd": 127469724.4,
+      "el_rate_of_ead_pct": 21.529
+    },
+    {
+      "scenario_id": "utilization_squeeze",
+      "label": "Liquidity Squeeze (+55% PD Odds, +25% Undrawn Draw)",
+      "pd_odds_multiplier": 1.55,
+      "lgd_proxy": 0.75,
+      "effective_ccf": 0.75,
+      "avg_stressed_pd": 0.2919,
+      "total_stressed_ead_ntd": 618389977.5,
+      "simulated_expected_loss_ntd": 111925011.57,
+      "el_rate_of_ead_pct": 18.099
+    }
+  ]
+}
